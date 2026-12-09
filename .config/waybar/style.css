@@ -1,0 +1,440 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   Catppuccin Mocha palette — every colour lives here.
+   ───────────────────────────────────────────────────────────────────────── */
+@define-color base        rgba(20, 20, 28, 0.85);
+@define-color base_solid  #14141c;
+@define-color surface     rgba(30, 30, 46, 0.88);
+@define-color text        #cdd6f4;
+@define-color subtext     #a6adc8;
+@define-color muted       #6c7086;
+@define-color accent      #cba6f7; /* mauve   */
+@define-color accent2     #89b4fa; /* blue    */
+@define-color green       #a6e3a1;
+@define-color yellow      #f9e2af;
+@define-color red         #f38ba8;
+@define-color teal        #89dceb;
+@define-color border      rgba(255, 255, 255, 0.08);
+@define-color hover       rgba(203, 166, 247, 0.13);
+@define-color hover_soft  rgba(255, 255, 255, 0.08);
+@define-color urgent_bg   rgba(243, 139, 168, 0.12);
+@define-color urgent_soft rgba(243, 139, 168, 0.08);
+@define-color urgent_strong rgba(243, 139, 168, 0.32);
+@define-color danger_hover rgba(243, 139, 168, 0.16);
+@define-color shadow      rgba(0, 0, 0, 0.24);
+@define-color shadow_deep rgba(0, 0, 0, 0.35);
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Base
+   ───────────────────────────────────────────────────────────────────────── */
+* {
+  font-family: "JetBrainsMono Nerd Font", "JetBrainsMono NF", monospace;
+  font-size: 13px;
+  font-weight: 500;
+  border: none;
+  border-radius: 0;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+}
+
+window#waybar {
+  background: transparent;
+  color: @text;
+}
+
+window#waybar.hidden {
+  opacity: 0.0;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Floating pill groups
+   ───────────────────────────────────────────────────────────────────────── */
+#left,
+#connectivity,
+#resources,
+#indicators,
+#clock {
+  background-color: @base;
+  border: 1px solid @border;
+  border-radius: 12px;
+  margin: 1px 4px;
+  padding: 0 7px;
+  box-shadow: 0 3px 12px @shadow;
+}
+
+/* Modules inside a group are transparent; the group is the pill. */
+#window,
+#custom-media,
+#tray,
+#idle_inhibitor,
+#keyboard-state,
+#network,
+#bluetooth,
+#pulseaudio,
+#custom-mic,
+#custom-backlight,
+#battery,
+#cpu,
+#memory,
+#custom-temp,
+#custom-disk,
+#custom-power-profile,
+#custom-weather,
+#custom-updates,
+#custom-notification,
+#custom-power {
+  background: transparent;
+  border-radius: 7px;
+  margin: 0 4px;
+  padding: 0 6px;
+  color: @text;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+#network:hover,
+#bluetooth:hover,
+#pulseaudio:hover,
+#custom-mic:hover,
+#custom-backlight:hover,
+#battery:hover,
+#cpu:hover,
+#memory:hover,
+#custom-temp:hover,
+#custom-disk:hover,
+#custom-power-profile:hover,
+#custom-weather:hover,
+#custom-updates:hover,
+#custom-notification:hover,
+#idle_inhibitor:hover,
+#keyboard-state:hover {
+  background-color: @hover;
+  color: @accent;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Left group
+   ───────────────────────────────────────────────────────────────────────── */
+#workspaces {
+  background: transparent;
+  margin: 0 2px;
+  padding: 0;
+}
+
+#workspaces button {
+  background: transparent;
+  color: @muted;
+  border-radius: 7px;
+  margin: 1px 1px;
+  padding: 0 6px;
+  min-width: 18px;
+  font-weight: 600;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+#workspaces button:hover {
+  background-color: @hover_soft;
+  color: @text;
+}
+
+#workspaces button.visible {
+  color: @subtext;
+}
+
+#workspaces button.active {
+  background-color: @accent;
+  color: @base_solid;
+  font-weight: 700;
+}
+
+#workspaces button.persistent {
+  color: @muted;
+}
+
+#workspaces button.special {
+  color: @accent2;
+}
+
+#workspaces button.urgent {
+  background-color: @urgent_bg;
+  color: @red;
+  animation: urgent-flash 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes urgent-flash {
+  from { background-color: @urgent_soft; }
+  to   { background-color: @urgent_strong; }
+}
+
+#window {
+  color: @subtext;
+  font-style: italic;
+}
+
+window#waybar.empty #window {
+  color: @muted;
+}
+
+#custom-media {
+  color: @subtext;
+}
+
+#custom-media.playing {
+  color: @accent;
+}
+
+#custom-media.paused,
+#custom-media.stopped {
+  color: @muted;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Centre clock
+   ───────────────────────────────────────────────────────────────────────── */
+#clock {
+  color: @text;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  padding: 0 24px;
+  min-width: 180px;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Connectivity group
+   ───────────────────────────────────────────────────────────────────────── */
+#tray {
+  padding: 0 6px;
+}
+
+#tray > widget {
+  padding: 0 2px;
+}
+
+#tray > .needs-attention {
+  color: @yellow;
+}
+
+#idle_inhibitor.activated {
+  color: @yellow;
+}
+
+#idle_inhibitor.deactivated {
+  color: @muted;
+}
+
+#keyboard-state {
+  color: @muted;
+}
+
+#keyboard-state label {
+  padding: 0 2px;
+}
+
+#keyboard-state label.locked {
+  color: @accent;
+}
+
+#network.disconnected,
+#network.disabled {
+  color: @red;
+}
+
+#network.linked {
+  color: @yellow;
+}
+
+#bluetooth {
+  color: @muted;
+}
+
+#bluetooth.on,
+#bluetooth.connected {
+  color: @accent2;
+}
+
+#bluetooth.disabled,
+#bluetooth.off,
+#bluetooth.no-controller {
+  color: @muted;
+}
+
+#pulseaudio.muted {
+  color: @red;
+}
+
+#pulseaudio.bluetooth {
+  color: @accent2;
+}
+
+#custom-mic {
+  color: @subtext;
+}
+
+#custom-mic.muted {
+  color: @red;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Resources group
+   ───────────────────────────────────────────────────────────────────────── */
+#custom-backlight {
+  color: @subtext;
+}
+
+#battery {
+  color: @text;
+}
+
+#battery.charging,
+#battery.plugged,
+#battery.full {
+  color: @green;
+}
+
+#battery.warning:not(.charging) {
+  color: @yellow;
+}
+
+#battery.critical:not(.charging) {
+  color: @red;
+  animation: battery-blink 1s linear infinite alternate;
+}
+
+@keyframes battery-blink {
+  to { opacity: 0.55; }
+}
+
+#cpu.warning,
+#memory.warning,
+#custom-temp.warning,
+#custom-disk.warning {
+  color: @yellow;
+}
+
+#cpu.critical,
+#memory.critical,
+#custom-temp.critical,
+#custom-disk.critical {
+  color: @red;
+}
+
+#custom-power-profile.performance {
+  color: @red;
+}
+
+#custom-power-profile.balanced {
+  color: @accent2;
+}
+
+#custom-power-profile.power-saver {
+  color: @green;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Indicators group
+   ───────────────────────────────────────────────────────────────────────── */
+#custom-weather {
+  color: @accent2;
+}
+
+#custom-weather.clear {
+  color: @yellow;
+}
+
+#custom-weather.rain {
+  color: @accent2;
+}
+
+#custom-weather.snow {
+  color: @teal;
+}
+
+#custom-weather.storm {
+  color: @red;
+}
+
+#custom-weather.fog {
+  color: @muted;
+}
+
+#custom-updates {
+  color: @accent2;
+  font-weight: 600;
+}
+
+#custom-notification.idle {
+  color: @muted;
+}
+
+#custom-notification.has-notifications {
+  color: @yellow;
+}
+
+#custom-notification.dnd {
+  color: @red;
+}
+
+#custom-power {
+  color: @red;
+  font-size: 14px;
+  padding: 0 7px;
+}
+
+#custom-power:hover {
+  background-color: @danger_hover;
+  color: @red;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Tooltips and tray menus
+   ───────────────────────────────────────────────────────────────────────── */
+tooltip {
+  background-color: @base_solid;
+  border: 1px solid @border;
+  border-radius: 10px;
+  color: @text;
+  box-shadow: 0 8px 24px @shadow_deep;
+}
+
+tooltip label {
+  padding: 6px 8px;
+}
+
+/* Classes Waybar reads from the {calendar} tooltip. */
+.calendar-months {
+  color: @accent;
+  font-weight: 700;
+}
+
+.calendar-weekdays {
+  color: @subtext;
+  font-weight: 700;
+}
+
+.calendar-days {
+  color: @text;
+}
+
+.calendar-today {
+  color: @yellow;
+  font-weight: 700;
+}
+
+.calendar-weeks {
+  color: @muted;
+}
+
+#tray menu {
+  background-color: @base_solid;
+  border: 1px solid @border;
+  border-radius: 10px;
+  padding: 4px;
+}
+
+#tray menu menuitem {
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+#tray menu menuitem:hover {
+  background-color: @hover;
+  color: @accent;
+}

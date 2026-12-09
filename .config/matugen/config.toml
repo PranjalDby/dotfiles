@@ -1,0 +1,6 @@
+[config]
+
+[templates.sddm]
+input_path = "~/.config/matugen/templates/sddm-theme.conf.user"
+output_path = "~/.cache/matugen/sddm-theme.conf.user"
+post_hook = "sudo install -m 644 ~/.cache/matugen/sddm-theme.conf.user /usr/share/sddm/themes/maya/theme.conf.user"

@@ -1,0 +1,310 @@
+{
+  // Show on laptop display (eDP-1). For multi-monitor, add more outputs or use "*" for all.
+  "output": "eDP-1",
+  "layer": "top",
+  "position": "top",
+  "height": 32,
+  "spacing": 0,
+  "margin-top": 4,
+  "margin-bottom": 0,
+  "margin-left": 0,
+  "margin-right": 0,
+
+  "modules-left": ["group/left"],
+  "modules-center": ["clock"],
+  "modules-right": ["group/connectivity", "group/resources", "group/indicators"],
+
+  // ── Pill groups ─────────────────────────────────────────────────────────
+  "group/left": {
+    "orientation": "horizontal",
+    "modules": ["hyprland/workspaces", "wlr/taskbar", "hyprland/window", "custom/media"]
+  },
+  "group/connectivity": {
+    "orientation": "horizontal",
+    "modules": ["tray", "idle_inhibitor", "keyboard-state", "network", "bluetooth", "pulseaudio", "custom/mic"]
+  },
+  "group/resources": {
+    "orientation": "horizontal",
+    "modules": ["custom/backlight", "battery", "cpu", "memory", "custom/temp", "custom/disk", "custom/power-profile"]
+  },
+  "group/indicators": {
+    "orientation": "horizontal",
+    "modules": ["custom/weather", "custom/updates", "custom/notification", "custom/power"]
+  },
+
+  // ── Left ────────────────────────────────────────────────────────────────
+"hyprland/workspaces": {
+  "format": "{id}",
+  "sort-by": "id",
+  "all-outputs": false,
+  "show-special": false,
+  "move-to-monitor": true,
+  "persistent-workspaces": {
+    "*": 5
+  },
+  "on-scroll-up": "hyprctl dispatch workspace e-1",
+  "on-scroll-down": "hyprctl dispatch workspace e+1",
+  "tooltip": false
+},
+
+  "wlr/taskbar": {
+    "format": "{icon}",
+    "icon-size": 16,
+    "icon-theme": "Papirus-Dark",
+    "spacing": 4,
+    "all-outputs": false,
+    "active-first": true,
+    "tooltip-format": "{title}",
+    "on-click": "activate",
+    "on-click-middle": "close",
+    "on-click-right": "fullscreen",
+    "ignore-list": []
+  },
+
+  "hyprland/window": {
+    "format": "{title}",
+    "max-length": 50,
+    "separate-outputs": true,
+    "fallback": "Desktop",
+    "tooltip": true
+  },
+
+  "custom/media": {
+    "exec": "~/.config/waybar/scripts/media.sh",
+    "interval": 2,
+    "return-type": "json",
+    "hide-empty-text": true,
+    "tooltip": true,
+    "on-click": "playerctl play-pause",
+    "on-click-right": "playerctl next",
+    "on-scroll-up": "playerctl previous",
+    "on-scroll-down": "playerctl next"
+  },
+
+  // ── Center ──────────────────────────────────────────────────────────────
+  "clock": {
+    "interval": 60,
+    "format": "{:%a %d %b  %H:%M}",
+    "tooltip": true,
+    "tooltip-format": "<tt><small>{calendar}</small></tt>",
+    "calendar": {
+      "mode": "month",
+      "weeks-pos": "right",
+      "on-scroll": 1,
+      "first-day-of-week": 1
+    }
+  },
+
+  // ── Connectivity ────────────────────────────────────────────────────────
+  "tray": {
+    "icon-size": 16,
+    "spacing": 6,
+    "show-passive-items": false
+  },
+
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "\uf06e",
+      "deactivated": "\uf070"
+    },
+    "tooltip-format-activated": "Idle inhibition ON\nScreen will stay awake",
+    "tooltip-format-deactivated": "Idle inhibition OFF\nScreen follows idle rules",
+    "start-activated": false
+  },
+
+  "keyboard-state": {
+    "numlock": true,
+    "capslock": true,
+    "scrolllock": false,
+    "format": {
+      "numlock": "{icon}",
+      "capslock": "{icon}"
+    },
+    "format-icons": {
+      "locked": "\uf023",
+      "unlocked": ""
+    },
+    "tooltip": true
+  },
+
+  "network": {
+    "interval": 5,
+    "format-wifi": "{icon} {essid}",
+    "format-ethernet": "\uf0e8 {ifname}",
+    "format-linked": "\uf0e8 {ifname}",
+    "format-disconnected": "\uf071 Disconnected",
+    "format-disabled": "\uf00d Wi-Fi off",
+    "format-icons": ["\u2581", "\u2583", "\u2585", "\u2587"],
+    "tooltip": true,
+    "tooltip-format-wifi": "<b>Wi-Fi</b>\nSSID: {essid}\nSignal: {signalStrength}%\nIP: {ipaddr}\nBand: {frequency} GHz",
+    "tooltip-format-ethernet": "<b>Ethernet</b>\nInterface: {ifname}\nIP: {ipaddr}\nLink speed: {linkSpeed}",
+    "tooltip-format-disconnected": "No network connection",
+    "on-click": "~/.config/waybar/scripts/network-menu.sh",
+    "on-click-right": "nmcli radio wifi toggle"
+  },
+
+  "bluetooth": {
+    "interval": 10,
+    "format": "{icon}",
+    "format-connected": "{icon} {num_connections}",
+    "format-icons": {
+      "enabled": "\uf294",
+      "connected": "\uf293",
+      "disabled": "\uf294",
+      "no-controller": "\uf294"
+    },
+    "tooltip-format": "{controller_alias}",
+    "tooltip-format-connected": "{controller_alias}\n{device_enumerate}",
+    "tooltip-format-disabled": "Bluetooth is off",
+    "tooltip-format-no-controller": "No Bluetooth controller",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "on-click": "~/.config/waybar/scripts/bluetooth-menu.sh",
+    "on-click-right": "~/.config/waybar/scripts/bluetooth-menu.sh --toggle"
+  },
+
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "\uf026 {volume}%",
+    "format-bluetooth": "\uf293 {volume}%",
+    "format-icons": {
+      "headphone": "\uf025",
+      "headset": "\uf025",
+      "speaker": ["\uf026", "\uf027", "\uf028"],
+      "default": ["\uf026", "\uf027", "\uf028"]
+    },
+    "scroll-step": 5,
+    "tooltip": true,
+    "tooltip-format": "{desc}\nVolume: {volume}%\n\nClick: mute/unmute\nScroll: adjust volume\nRight click: mixer",
+    "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+    "on-click-right": "pavucontrol",
+    "on-scroll-up": "pactl set-sink-volume @DEFAULT_SINK@ +5%",
+    "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -5%"
+  },
+
+  "custom/mic": {
+    "exec": "~/.config/waybar/scripts/mic.sh",
+    "interval": 2,
+    "return-type": "json",
+    "hide-empty-text": true,
+    "tooltip": true,
+    "on-click": "pactl set-source-mute @DEFAULT_SOURCE@ toggle",
+    "on-click-right": "pavucontrol"
+  },
+
+  // ── Resources ───────────────────────────────────────────────────────────
+  "custom/backlight": {
+    "exec": "~/.config/waybar/scripts/backlight.sh",
+    "interval": 2,
+    "return-type": "json",
+    "hide-empty-text": true,
+    "tooltip": true,
+    "on-click": "brightnessctl set 50%",
+    "on-click-right": "brightnessctl set 100%",
+    "on-scroll-up": "brightnessctl set +5%",
+    "on-scroll-down": "brightnessctl set 5%-"
+  },
+
+  "battery": {
+    "interval": 10,
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon} {capacity}%",
+    "format-charging": "\uf0e7 {capacity}%",
+    "format-plugged": "\uf1e6 {capacity}%",
+    "format-full": "\uf244 {capacity}%",
+    "format-alt": "{icon} {time}",
+    "format-icons": ["\uf240", "\uf241", "\uf242", "\uf243", "\uf244"],
+    "tooltip": true,
+    "tooltip-format": "<b>Battery</b>\n{timeTo}\nPower: {power} W\nHealth: {health}%\nCycles: {cycles}"
+  },
+
+  "cpu": {
+    "interval": 3,
+    "format": "\uf2db {usage}%",
+    "format-alt": "\uf2db {avg_frequency} GHz",
+    "states": {
+      "warning": 80,
+      "critical": 90
+    },
+    "tooltip": true,
+    "tooltip-format": "<b>CPU</b>\nUsage: {usage}%\nLoad: {load1} / {load5} / {load15}\nFrequency: {avg_frequency} GHz"
+  },
+
+  "memory": {
+    "interval": 3,
+    "format": "\uf233 {used:0.1f}/{total:0.1f}G",
+    "format-alt": "\uf233 {percentage}%",
+    "states": {
+      "warning": 80,
+      "critical": 90
+    },
+    "tooltip": true,
+    "tooltip-format": "<b>Memory</b>\nUsed: {used:0.1f} GiB / {total:0.1f} GiB ({percentage}%)\nAvailable: {avail:0.1f} GiB\nSwap: {swapUsed:0.1f} / {swapTotal:0.1f} GiB ({swapPercentage}%)"
+  },
+
+  "custom/temp": {
+    "exec": "~/.config/waybar/scripts/temp.sh",
+    "interval": 5,
+    "return-type": "json",
+    "hide-empty-text": true,
+    "tooltip": true
+  },
+
+  "custom/disk": {
+    "exec": "~/.config/waybar/scripts/disk.sh",
+    "interval": 30,
+    "return-type": "json",
+    "tooltip": true
+  },
+
+  "custom/power-profile": {
+    "exec": "~/.config/waybar/scripts/power-profile.sh",
+    "interval": 5,
+    "return-type": "json",
+    "hide-empty-text": true,
+    "tooltip": true,
+    "signal": 9,
+    "on-click": "~/.config/waybar/scripts/power-profile.sh --cycle && pkill -RTMIN+9 waybar"
+  },
+
+  // ── Indicators / actions ────────────────────────────────────────────────
+  "custom/weather": {
+    "exec": "~/.config/waybar/scripts/weather.sh",
+    "interval": 900,
+    "return-type": "json",
+    "hide-empty-text": true,
+    "tooltip": true,
+    "on-click": "xdg-open 'https://wttr.in/Moga'"
+  },
+
+  "custom/updates": {
+    "exec": "~/.config/waybar/scripts/updates.sh",
+    "interval": 1800,
+    "return-type": "json",
+    "hide-empty-text": true,
+    "tooltip": true,
+    "signal": 10,
+    "on-click": "~/.config/waybar/scripts/updates.sh --update"
+  },
+
+  "custom/notification": {
+    "exec": "~/.config/waybar/scripts/notification.sh",
+    "interval": 5,
+    "return-type": "json",
+    "hide-empty-text": true,
+    "tooltip": true,
+    "on-click": "~/.config/waybar/scripts/notification.sh --show",
+    "on-click-right": "~/.config/waybar/scripts/notification.sh --close-all"
+  },
+
+  "custom/power": {
+    "format": "\uf011",
+    "tooltip-format": "Power menu\nRight click: lock",
+    "on-click": "~/.config/waybar/scripts/power-menu.sh",
+    "on-click-right": "hyprlock",
+    "on-click-middle": "systemctl suspend"
+  }
+}
