@@ -4,37 +4,37 @@
 
 * {
     /* Material base roles */
-    background:       #161217;
-    background-alt:   #231e23;
-    foreground:       #e9e0e7;
-    foreground-alt:   #cec3cd;
-    surface-variant:  #4c444d;
-    surface-high:     #2d282e;
+    background:       #101418;
+    background-alt:   #1c2024;
+    foreground:       #e0e2e8;
+    foreground-alt:   #c2c7ce;
+    surface-variant:  #42474e;
+    surface-high:     #272a2e;
 
     /* Material accent roles */
-    accent:           #e4b7f3;
-    on-accent:        #442253;
-    accent-container: #5c396c;
-    on-accent-container: #f7d8ff;
-    accent2:          #d4c0d7;
-    on-accent2:       #392c3e;
+    accent:           #99ccf9;
+    on-accent:        #003351;
+    accent-container: #074b72;
+    on-accent-container: #cce5ff;
+    accent2:          #b8c8da;
+    on-accent2:       #23323f;
 
     /* Material semantic roles */
-    success:          #f5b7b5;
-    warning:          #d4c0d7;
+    success:          #d1bfe7;
+    warning:          #b8c8da;
     error:            #ffb4ab;
 
     /* Material outline roles */
-    outline:          #978e97;
-    outline-variant:  #4c444d;
+    outline:          #8c9198;
+    outline-variant:  #42474e;
 
     /* Selection */
-    selected-bg:      #e4b7f3;
-    selected-fg:      #442253;
+    selected-bg:      #99ccf9;
+    selected-fg:      #003351;
 
     /* Hover (primary @ 13% alpha) */
-    hover-bg:         #e4b7f321;
-    hover-fg:         #e9e0e7;
+    hover-bg:         #99ccf921;
+    hover-fg:         #e0e2e8;
 
     /* Urgent (error @ 12% alpha) */
     urgent-bg:        #ffb4ab1f;
