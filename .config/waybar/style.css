@@ -1,27 +1,5 @@
-/* ─────────────────────────────────────────────────────────────────────────
-   Catppuccin Mocha palette — every colour lives here.
-   ───────────────────────────────────────────────────────────────────────── */
-@define-color base        rgba(20, 20, 28, 0.85);
-@define-color base_solid  #14141c;
-@define-color surface     rgba(30, 30, 46, 0.88);
-@define-color text        #cdd6f4;
-@define-color subtext     #a6adc8;
-@define-color muted       #6c7086;
-@define-color accent      #cba6f7; /* mauve   */
-@define-color accent2     #89b4fa; /* blue    */
-@define-color green       #a6e3a1;
-@define-color yellow      #f9e2af;
-@define-color red         #f38ba8;
-@define-color teal        #89dceb;
-@define-color border      rgba(255, 255, 255, 0.08);
-@define-color hover       rgba(203, 166, 247, 0.13);
-@define-color hover_soft  rgba(255, 255, 255, 0.08);
-@define-color urgent_bg   rgba(243, 139, 168, 0.12);
-@define-color urgent_soft rgba(243, 139, 168, 0.08);
-@define-color urgent_strong rgba(243, 139, 168, 0.32);
-@define-color danger_hover rgba(243, 139, 168, 0.16);
-@define-color shadow      rgba(0, 0, 0, 0.24);
-@define-color shadow_deep rgba(0, 0, 0, 0.35);
+/* Colors come from colors.css, which matugen generates from the wallpaper. */
+@import url("colors.css");
 
 /* ─────────────────────────────────────────────────────────────────────────
    Base
