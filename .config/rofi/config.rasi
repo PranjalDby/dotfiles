@@ -15,6 +15,27 @@ configuration {
     background-color: transparent;
     text-color: @foreground;
     border-color: @outline-variant;
+
+    /* Neutralize rofi's built-in state colours so no default beige/grey
+       highlight leaks into rows. Only the selected row is highlighted. */
+    normal-background:             transparent;
+    normal-foreground:             @foreground;
+    alternate-normal-background:   transparent;
+    alternate-normal-foreground:   @foreground;
+    selected-normal-background:    @selected-bg;
+    selected-normal-foreground:    @selected-fg;
+    active-background:             @background-alt;
+    active-foreground:             @accent;
+    alternate-active-background:   transparent;
+    alternate-active-foreground:   @accent;
+    urgent-background:             @urgent-bg;
+    urgent-foreground:             @urgent-fg;
+    alternate-urgent-background:   transparent;
+    alternate-urgent-foreground:   @urgent-fg;
+    selected-active-background:    @selected-bg;
+    selected-active-foreground:    @selected-fg;
+    selected-urgent-background:    @error;
+    selected-urgent-foreground:    @background;
 }
 
 window {
@@ -70,8 +91,8 @@ element normal.normal {
 
 /* Hovered row */
 element alternate.normal {
-    background-color: @hover-bg;
-    text-color: @hover-fg;
+    background-color: transparent;
+    text-color: @foreground;
 }
 
 /* Selected row: dark text on accent */
