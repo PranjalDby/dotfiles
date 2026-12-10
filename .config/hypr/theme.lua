@@ -1,12 +1,43 @@
 -- Theme colors (theme.lua)
-local activeBorder   = "rgb(c4a7e7)"
-local inactiveBorder = "rgb(26233a)"
+-- Border colors are now managed by matugen-colors.lua via hyprland.lua
+-- Do not set col.active_border or col.inactive_border here.
 
 hl.config({
     general = {
-        col = {
-            active_border   = activeBorder,
-            inactive_border = inactiveBorder,
+        gaps_in     = 4,
+        gaps_out    = 8,
+        border_size = 2,
+        layout      = "dwindle",
+    },
+
+    decoration = {
+        rounding = 8,
+
+        blur = {
+            enabled = false,
+        },
+
+        shadow = {
+            enabled = false,
         },
     },
+
+    animations = {
+        enabled = true,
+    },
+
+    dwindle = {
+        preserve_split = true,
+    },
+
+    misc = {
+        disable_hyprland_logo = true,
+    },
 })
+
+-- Curves and animations
+hl.curve("ease", { type = "bezier", points = { { 0.25, 0.1 }, { 0.25, 1 } } })
+
+hl.animation({ leaf = "windows",    enabled = true, speed = 4, bezier = "ease", style = "slide" })
+hl.animation({ leaf = "fade",       enabled = true, speed = 4, bezier = "ease" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 4, bezier = "ease", style = "slide" })

@@ -1,4 +1,5 @@
 -- Hyprland configuration (Lua) — https://wiki.hypr.land/configuring/
+local colors = require("matugen-colors")
 hl.config({
 	input = {
 		-- empty inherits XKB_DEFAULT_LAYOUT (libxkbcommon), falls back to "us"
@@ -16,6 +17,10 @@ hl.config({
 		gaps_out = 5,
 		border_size = 2,
 		layout = "dwindle",
+		col = {
+            active_border = colors.active,
+            inactive_border = colors.inactive,
+        },
 	},
 	decoration = {
 		rounding = 12,
@@ -28,6 +33,27 @@ hl.config({
 			offset = "0 5",
 			color = "rgba(00000070)",
 		},
+		blur = {
+			enabled = true,
+			variant = "acrylic",
+			enabled = true,
+			size = 6,
+			passes = 3,
+			new_optimizations = true,
+			ignore_opacity = true,
+			noise = 0.045,
+			contrast = 1.1,
+			brightness = 0.78,
+			vibrancy = 0.25,
+			vibrancy_darkness = 0.4,
+			acrylic = {
+				aberration = 0.025,  -- Chromatic color split at edges [0.0 - 0.25]
+				bulb = 48.0,         -- Curved edge width in pixels [4.0 - 256.0]
+				clarity = 0.82,      -- Sharp backdrop bleed-through [0.0 - 1.0]
+				refraction = 24.0,   -- Lens displacement in pixels [0.0 - 48.0]
+				tint = 0x14EEF5FF,   -- ARGB tint; alpha controls absorption
+			},
+        },
 	},
 	misc = {
 		disable_hyprland_logo = true,
@@ -73,7 +99,6 @@ hl.layer_rule({ match = { namespace = "^dms:.*" }, no_anim = true })
 
 require("autostart")
 require("monitors")
-require("dms.colors")
 require("dms.outputs")
 require("dms.layout")
 require("dms.cursor")

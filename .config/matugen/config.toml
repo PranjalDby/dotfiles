@@ -1,6 +1,24 @@
 [config]
 
-[templates.sddm]
-input_path = "~/.config/matugen/templates/sddm-theme.conf.user"
-output_path = "~/.cache/matugen/sddm-theme.conf.user"
-post_hook = "sudo install -m 644 ~/.cache/matugen/sddm-theme.conf.user /usr/share/sddm/themes/maya/theme.conf.user"
+[templates.waybar]
+input_path = "~/.config/matugen/templates/waybar-colors.css"
+output_path = "~/.config/waybar/colors.css"
+post_hook = "pkill -SIGUSR2 waybar"
+
+[templates.hyprland]
+input_path = "~/.config/matugen/templates/hyprland-colors.lua"
+output_path = "~/.config/hypr/matugen-colors.lua"
+post_hook = "hyprctl reload"
+
+[templates.kitty]
+input_path = "~/.config/matugen/templates/kitty-theme.conf"
+output_path = "~/.config/kitty/matugen-theme.conf"
+post_hook = "pkill -USR1 -x kitty"
+
+[templates.rofi]
+input_path = "~/.config/matugen/templates/rofi-colors.rasi"
+output_path = "~/.config/rofi/colors.rasi"
+post_hook = ""
+
+[hooks]
+on_apply = ["matugen image {path} --config ~/.config/matugen/config.toml --source-color-index 2"]
