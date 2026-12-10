@@ -63,7 +63,7 @@
 
   "hyprland/window": {
     "format": "{title}",
-    "max-length": 50,
+    "max-length": 25,
     "separate-outputs": true,
     "fallback": "Desktop",
     "tooltip": true
@@ -74,6 +74,7 @@
     "interval": 2,
     "return-type": "json",
     "hide-empty-text": true,
+    "max-length":28,
     "tooltip": true,
     "on-click": "playerctl play-pause",
     "on-click-right": "playerctl next",

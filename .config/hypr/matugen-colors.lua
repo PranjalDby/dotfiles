@@ -1,4 +1,4 @@
 return {
-    active = "rgb(99ccf9)",
-    inactive = "rgba(42474eaa)",
+    active = "rgb(c3cd7c)",
+    inactive = "rgba(47483baa)",
 }

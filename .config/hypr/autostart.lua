@@ -5,7 +5,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("dbus-update-activation-environment --systemd --all")
 
     hl.exec_cmd("hypridle")
-
+    -- autocheck where to put waybar
+    hl.exec_cmd("sh -c 'while true; do $HOME/.config/waybar/scripts/bar-output.sh; sleep 3; done'")
     -- Start Waybar after the session is ready, logging to a file
     hl.exec_cmd("sh -c 'sleep 2; pgrep -x waybar >/dev/null || ~/.config/waybar/launch.sh > /tmp/waybar.log 2>&1'")
 
